@@ -134,15 +134,15 @@ a{ color: inherit; text-decoration:none; }
 .app{
   max-width: var(--max); margin: 0 auto;
   padding: clamp(3.5rem,8vw,6rem) var(--edge);
-  display:grid; grid-template-columns: .78fr 1.22fr; gap: clamp(2rem,5vw,4.5rem);
-  align-items:center;
+  display:grid; grid-template-columns: minmax(130px, .42fr) 1.58fr; gap: clamp(1.5rem,4vw,3.5rem);
+  align-items:start;
 }
 .app--reverse{ direction: rtl; }
 .app--reverse > *{ direction: ltr; }
 .app--reverse .app__figure{ order:2; }
 
-.app__figure{ display:flex; justify-content:center; }
-.app__glyph{ width: min(100%, 260px); height:auto; }
+.app__figure{ display:flex; justify-content:center; padding-top: .35rem; }
+.app__glyph{ width: min(100%, 190px); height:auto; }
 .app__glyph line{ stroke: var(--ink); stroke-width:1; opacity:.4; }
 .glyph-fill{ fill: var(--tany); opacity:.16; }
 .glyph-fill-alt{ fill: var(--ravina); opacity:.16; }
@@ -160,13 +160,17 @@ a{ color: inherit; text-decoration:none; }
   border: 1px solid rgba(36,28,20,.18); color: var(--ink-soft);
 }
 
-/* row that holds one or more download buttons side by side */
+/* 2 download buttons per row */
 .app__downloads{
-  display:flex; flex-wrap:wrap; align-items:flex-start;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap:1rem; margin-top:2.1rem;
+  max-width: 520px;
 }
 
 .downrohy{
+  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 3.1rem;
 }
 
@@ -185,7 +189,8 @@ a{ color: inherit; text-decoration:none; }
 /* download button — the signature interaction: a fanorona "hop" on hover */
 .dl{
   position:relative;
-  display:inline-flex; align-items:center; gap:1rem;
+  display:inline-flex; align-items:center; justify-content:space-between; gap:1rem;
+  width: 100%;
   padding: .95rem 1.4rem .95rem 1.1rem;
   background: var(--ink); color: var(--paper);
   border-radius: 10px; overflow:hidden;
@@ -200,7 +205,7 @@ a{ color: inherit; text-decoration:none; }
   transition: transform .45s cubic-bezier(.34,1.56,.64,1);
 }
 .dl:hover .dl__hop{ transform: translateX(6px) translateY(-9px); }
-.dl__label{ display:flex; flex-direction:column; line-height:1.25; }
+.dl__label{ display:flex; flex-direction:column; line-height:1.25; margin-right:auto; }
 .dl__label strong{ font-size:.98rem; font-weight:600; }
 .dl__label em{ font-style:normal; font-family: var(--mono); font-size:.72rem; color: rgba(251,247,236,.6); margin-top:.15rem; }
 .dl__icon{ width:16px; height:16px; margin-left:.2rem; flex:none; }
@@ -253,11 +258,13 @@ a{ color: inherit; text-decoration:none; }
 
   .app, .app--reverse{ grid-template-columns: 1fr; direction: ltr; text-align:left; }
   .app--reverse .app__figure{ order:0; }
-  .app__figure{ margin-bottom: 1rem; }
+  .app__figure{ margin-bottom: 1rem; padding-top: 0; }
   .app__glyph{ width:180px; }
-  .app__downloads{ flex-direction:column; align-items:stretch; }
+  .app__downloads{
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
 }
-
 
 .lang-switcher {
   display: flex;
